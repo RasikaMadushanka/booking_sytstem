@@ -1,0 +1,44 @@
+<div class="p-6">
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-xl font-bold">Booking Slots</h2>
+    <button (click)="loadSlots()"
+            class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600">
+      Refresh Slots
+    </button>
+  </div>
+
+  <table class="table-auto w-full border-collapse border border-gray-300">
+    <thead>
+      <tr class="bg-gray-100">
+        <th class="border px-4 py-2">Time</th>
+        <th class="border px-4 py-2">Status</th>
+        <th class="border px-4 py-2">Description</th>
+        <th class="border px-4 py-2">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let slot of slots" class="text-center" [ngClass]="getRowClass(slot)">
+        <td class="border px-4 py-2">
+          {{ slot.startTime | date:'shortTime' }} - {{ slot.endTime | date:'shortTime' }}
+        </td>
+        <td class="border px-4 py-2">
+          <span [ngClass]="getBadgeClass(slot)">
+            {{ getStatus(slot) }}
+          </span>
+        </td>
+        <td class="border px-4 py-2">{{ slot.description || 'No description' }}</td>
+        <td class="border px-4 py-2">
+          <button (click)="bookSlot(slot)"
+                  [disabled]="isBookDisabled(slot)"
+                  [ngClass]="{
+                    'bg-green-500 hover:bg-green-600 text-white': !isBookDisabled(slot),
+                    'bg-gray-300 text-gray-600 cursor-not-allowed': isBookDisabled(slot)
+                  }"
+                  class="px-3 py-1 rounded">
+            {{ isBookDisabled(slot) ? 'Not Available' : 'Book' }}
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

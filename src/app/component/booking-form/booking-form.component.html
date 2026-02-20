@@ -1,0 +1,27 @@
+<div class="p-6 max-w-md mx-auto">
+  <h2 class="text-xl font-bold mb-4">Book Slot</h2>
+
+  <div *ngIf="slot">
+    <p><strong>Time:</strong> {{ slot.startTime | date:'shortTime' }} - {{ slot.endTime | date:'shortTime' }}</p>
+    <p><strong>Status:</strong> {{ slot.action }}</p>
+    <p><strong>Interviewer:</strong> {{ slot.interviewerName }} ({{ slot.interviewerDepartment }})</p>
+  </div>
+
+  <form (ngSubmit)="submitBooking()" class="mt-4 space-y-3">
+    <div>
+      <label>First Name:</label>
+      <input type="text" [(ngModel)]="firstname" name="firstname" required class="border px-2 py-1 w-full">
+    </div>
+    <div>
+      <label>Last Name:</label>
+      <input type="text" [(ngModel)]="lastname" name="lastname" required class="border px-2 py-1 w-full">
+    </div>
+    <div>
+      <label>Email:</label>
+      <input type="email" [(ngModel)]="email" name="email" required class="border px-2 py-1 w-full">
+    </div>
+    <button type="submit" [disabled]="loading" class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600">
+      {{ loading ? 'Booking...' : 'Book Slot' }}
+    </button>
+  </form>
+</div>

@@ -1,0 +1,42 @@
+<div class="container mt-4">
+
+  <h2 class="mb-3 text-center">Interview Bookings</h2>
+
+  <div class="table-responsive">
+    <table class="table table-hover table-bordered align-middle"
+           *ngIf="bookings.length > 0; else noData">
+
+      <thead class="table-dark text-center">
+        <tr>
+          <th>Slot ID</th>
+          <th>Start Time</th>
+          <th>End Time</th>
+          <th>Interviewer</th>
+          <th>Department</th>
+          <th>Candidate Name</th>
+          <th>Candidate Email</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let booking of bookings">
+          <td class="text-center">{{ booking.interviewSlotId }}</td>
+          <td>{{ booking.startTime | date:'short' }}</td>
+          <td>{{ booking.endTime | date:'short' }}</td>
+          <td>{{ booking.interviewerName }}</td>
+          <td>{{ booking.interviewerDepartment }}</td>
+          <td>{{ booking.candidateName }}</td>
+          <td>{{ booking.candidateEmail }}</td>
+        </tr>
+      </tbody>
+
+    </table>
+  </div>
+
+  <ng-template #noData>
+    <div class="alert alert-warning text-center">
+      No bookings available.
+    </div>
+  </ng-template>
+
+</div>
