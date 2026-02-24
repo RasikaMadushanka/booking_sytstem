@@ -1,0 +1,77 @@
+/* Container */
+.p-6 {
+  background: #f9fafb;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* Heading */
+h2 {
+  color: #1f2937;
+}
+
+/* Refresh Button */
+button.bg-blue-500 {
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+button.bg-blue-500:hover {
+  transform: scale(1.05);
+}
+
+/* Table */
+.table-auto {
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.table-auto th {
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.table-auto td {
+  font-size: 0.95rem;
+  color: #4b5563;
+}
+
+/* Row hover */
+.table-auto tbody tr:hover {
+  background-color: #f3f4f6;
+  transition: background 0.2s ease;
+}
+
+/* Status badges */
+.status-badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.status-available {
+  background: #d1fae5;
+  color: #065f46;
+}
+.status-booked {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.status-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* Action buttons */
+button.px-3 {
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+button.px-3:hover:not(:disabled) {
+  transform: scale(1.05);
+}
+button:disabled {
+  opacity: 0.6;
+}
